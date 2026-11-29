@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  TENANT
+}
+
+enum AccommodationType {
+  HOTEL
+  GUEST_HOUSE
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(TENANT)
+  tenantId  String?
+  tenant    Tenant?  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model Tenant {
+  id             String           @id @default(uuid())
+  name           String
+  contactEmail   String
+  phone          String?
+  location       String?
+  createdAt      DateTime         @default(now())
+  users          User[]
+  accommodations Accommodation[]
+}
+
+model Facility {
+  id             String          @id @default(uuid())
+  name           String          @unique
+  accommodations Accommodation[]
+}
+
+model Accommodation {
+  id            String             @id @default(uuid())
+  name          String
+  description   String
+  location      String
+  pricePerNight Decimal            @db.Decimal(10, 2)
+  type          AccommodationType
+  imageUrl      String
+  rating        Float              @default(4.0)
+  createdAt     DateTime           @default(now())
+  tenantId      String
+  tenant        Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  facilities    Facility[]
+  bookings      Booking[]
+}
+
+model Booking {
+  id              String        @id @default(uuid())
+  guestName       String
+  guestEmail      String
+  guestPhone      String
+  checkIn         DateTime
+  checkOut        DateTime
+  guests          Int           @default(1)
+  notes           String?
+  status          BookingStatus @default(PENDING)
+  nights          Int
+  totalPrice      Decimal       @db.Decimal(10, 2)
+  createdAt       DateTime      @default(now())
+  accommodationId String
+  accommodation   Accommodation @relation(fields: [accommodationId], references: [id], onDelete: Cascade)
+}
