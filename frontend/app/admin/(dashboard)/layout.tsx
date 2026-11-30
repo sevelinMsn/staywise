@@ -52,8 +52,8 @@ export default function AdminDashboardLayout({ children }: { children: React.Rea
   return (
     <div className="min-h-screen bg-page md:grid md:grid-cols-[240px_1fr]">
       <aside className="border-b border-line bg-white p-5 md:min-h-screen md:border-b-0 md:border-r">
-        <Link href="/" className="font-display text-2xl text-navy">
-          StayWise
+        <Link href="/" className="font-display text-lg leading-snug text-navy">
+          AI-based Hotel & Guest House
         </Link>
         <p className="mt-1 text-xs text-muted">Administrator</p>
         <nav className="mt-8 space-y-2">

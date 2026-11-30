@@ -35,8 +35,8 @@ export default function LoginPage() {
         onSubmit={handleSubmit}
         className="w-full max-w-md rounded-3xl border border-line bg-white p-8"
       >
-        <Link href="/" className="font-display text-2xl text-navy">
-          StayWise
+        <Link href="/" className="font-display text-xl text-navy md:text-2xl">
+          AI-based Hotel & Guest House
         </Link>
         <h1 className="mt-4 text-2xl font-semibold text-navy">Sign in</h1>
         <p className="mt-2 text-sm text-muted">
@@ -70,11 +70,6 @@ export default function LoginPage() {
         >
           {loading ? "Signing in..." : "Sign in"}
         </button>
-        <div className="mt-5 space-y-1 text-xs text-muted">
-          <p>Admin: admin@staywise.com / admin123</p>
-          <p>Landlord: kigali@staywise.com / tenant123</p>
-          <p>Landlord: kivu@staywise.com / tenant123</p>
-        </div>
       </form>
     </div>
   );

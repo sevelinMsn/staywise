@@ -13,7 +13,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "StayWise | Hotel and Guest House Recommendations",
+  title: "AI-based Hotel & Guest House | Recommendations",
   description:
     "Find hotels and guest houses that match your location, budget, and preferred facilities.",
 };

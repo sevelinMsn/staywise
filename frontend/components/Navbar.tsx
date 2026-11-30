@@ -19,8 +19,8 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-6">
-        <Link href="/" className="font-display text-2xl tracking-tight text-navy">
-          StayWise
+        <Link href="/" className="font-display text-lg tracking-tight text-navy sm:text-xl md:text-2xl">
+          AI-based Hotel & Guest House
         </Link>
 
         <nav className="hidden items-center gap-8 text-sm font-medium text-navy md:flex">

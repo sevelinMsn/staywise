@@ -1,9 +1,9 @@
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 md:px-6">
-      <h1 className="text-3xl font-semibold text-navy">About StayWise</h1>
+      <h1 className="text-3xl font-semibold text-navy">About AI-based Hotel & Guest House</h1>
       <p className="mt-4 text-sm leading-7 text-muted">
-        StayWise is a university Business Information Technology project titled
+        AI-based Hotel & Guest House is a university Business Information Technology project titled
         <strong> AI-Based Online Hotel and Guest House Recommendation System: A Case Study</strong>.
         It helps travellers compare hotels and guest houses across Rwanda using location, budget (RWF), and facilities.
       </p>
