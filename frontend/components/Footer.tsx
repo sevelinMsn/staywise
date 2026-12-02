@@ -17,7 +17,7 @@ export default function Footer() {
           <p className="text-sm font-semibold text-navy">Explore</p>
           <div className="mt-3 flex flex-col gap-2 text-sm text-muted">
             <Link href="/explore">Hotels and guest houses</Link>
-            <Link href="/recommendations">Get recommendations</Link>
+            <Link href="/ask-ai">ASK AI</Link>
             <Link href="/about">About the project</Link>
           </div>
         </div>

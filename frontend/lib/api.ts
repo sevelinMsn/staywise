@@ -107,6 +107,22 @@ export function fetchRecommendations(payload: {
   });
 }
 
+export function askAi(message: string) {
+  return request<{
+    reply: string;
+    suggestions: Array<{
+      id: string;
+      name: string;
+      location: string;
+      pricePerNightRWF: number;
+      link: string;
+    }>;
+  }>("/chat", {
+    method: "POST",
+    body: JSON.stringify({ message }),
+  });
+}
+
 export function loginUser(email: string, password: string) {
   return request<{ token: string; user: AuthUser }>("/auth/login", {
     method: "POST",

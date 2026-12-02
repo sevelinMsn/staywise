@@ -21,6 +21,7 @@ hotel-recommendation-system/
 - Filter by price range, type, and facilities
 - View listing details
 - Get ranked recommendations from a matching score
+- ASK AI: ask Gemini about live hotel/guest house listings from the database
 
 **Administrator**
 - Log in with a seeded admin account
@@ -73,6 +74,7 @@ Base URL: `http://localhost:4100/api`
 | DELETE | `/accommodations/:id` | Admin | Delete listing |
 | GET | `/facilities` | No | Facility list |
 | POST | `/recommendations` | No | Ranked matches. Body: `{ location, budget, facilities, type? }` |
+| POST | `/chat` | No | ASK AI. Body: `{ message }`. Uses Gemini + live DB listings |
 | GET | `/accommodations/mine` | Admin/Tenant | Listings for the signed-in tenant (admin sees all) |
 | GET | `/tenants` | Admin | List tenant organisations |
 | POST | `/tenants` | Admin | Onboard a tenant and owner login |
@@ -125,9 +127,13 @@ MAILJET_API_KEY="your-mailjet-api-key"
 MAILJET_API_SECRET="your-mailjet-api-secret"
 MAILJET_FROM_EMAIL="your-validated-sender@example.com"
 MAILJET_FROM_NAME="StayWise"
+GEMINI_API_KEY="your-gemini-api-key"
+GEMINI_MODEL="gemini-3.5-flash-lite"
 ```
 
 Booking emails (guest + landlord) are sent through Mailjet when those keys are set. The From address must be validated in your Mailjet account.
+
+ASK AI needs `GEMINI_API_KEY` from [Google AI Studio](https://aistudio.google.com/apikey). The key stays on the backend only; Express loads accommodations from PostgreSQL and sends them to Gemini as context.
 
 Then install, migrate, seed, and start the API:
 
@@ -168,6 +174,7 @@ The seed script inserts 10 Rwanda hotels and guest houses (prices in RWF) split 
 - `/explore` — listings with search and filters
 - `/accommodations/[id]` — listing details
 - `/recommendations` — preference form and ranked results
+- `/ask-ai` — ASK AI chat over live database listings
 - `/about` — project explanation
 - `/login` — admin or tenant sign in
 - `/admin` — all listings

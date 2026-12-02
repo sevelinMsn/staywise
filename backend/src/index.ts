@@ -5,6 +5,7 @@ import authRoutes from "./routes/auth";
 import accommodationRoutes from "./routes/accommodations";
 import facilityRoutes from "./routes/facilities";
 import recommendationRoutes from "./routes/recommendations";
+import chatRoutes from "./routes/chat";
 import tenantRoutes from "./routes/tenants";
 import bookingRoutes from "./routes/bookings";
 
@@ -27,6 +28,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/accommodations", accommodationRoutes);
 app.use("/api/facilities", facilityRoutes);
 app.use("/api/recommendations", recommendationRoutes);
+app.use("/api/chat", chatRoutes);
 app.use("/api/tenants", tenantRoutes);
 app.use("/api/bookings", bookingRoutes);
 

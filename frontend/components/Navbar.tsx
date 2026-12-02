@@ -8,7 +8,7 @@ import { useState } from "react";
 const links = [
   { href: "/", label: "Home" },
   { href: "/explore", label: "Hotels" },
-  { href: "/recommendations", label: "Recommendations" },
+  { href: "/ask-ai", label: "ASK AI" },
   { href: "/about", label: "About Us" },
 ];
 
@@ -43,10 +43,10 @@ export default function Navbar() {
             Login
           </Link>
           <Link
-            href="/recommendations"
+            href="/ask-ai"
             className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary-dark"
           >
-            Find a Stay
+            ASK AI
           </Link>
         </div>
 

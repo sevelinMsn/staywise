@@ -69,8 +69,8 @@ export default function HomePage() {
             <h2 className="text-2xl font-semibold text-navy">Recommended for budget stays</h2>
             <p className="mt-1 text-sm text-muted">Affordable listings to help you get started.</p>
           </div>
-          <Link href="/recommendations" className="text-sm font-medium text-primary">
-            Get personalised matches
+          <Link href="/ask-ai" className="text-sm font-medium text-primary">
+            Ask AI for matches
           </Link>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-3">

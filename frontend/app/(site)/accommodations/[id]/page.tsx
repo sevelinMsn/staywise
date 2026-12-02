@@ -50,10 +50,10 @@ export default function AccommodationDetailsPage() {
         <div className="space-y-4">
           <BookingForm accommodation={item} />
           <Link
-            href={`/recommendations?location=${encodeURIComponent(item.location)}&budget=${item.pricePerNight}`}
+            href="/ask-ai"
             className="block rounded-xl border border-line bg-white px-4 py-3 text-center text-sm font-semibold text-navy"
           >
-            Find similar stays
+            ASK AI for similar stays
           </Link>
         </div>
       </div>
